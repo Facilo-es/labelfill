@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:          LabelFill – EU Energy Label (EPREL) for WooCommerce
+ * Plugin Name:          Facilo LabelFill for WooCommerce
  * Plugin URI:           https://github.com/Facilo-es/labelfill
  * Description:          Paste the EPREL number and LabelFill shows the legal energy class arrow next to the price, the official label and the product information sheet, fetched from the EU registry and kept up to date.
  * Version:              1.0.0
@@ -11,7 +11,7 @@
  * Author URI:           https://facilo.es
  * License:              GPLv2 or later
  * License URI:          https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:          labelfill
+ * Text Domain:          facilo-labelfill
  * WC requires at least: 8.0
  * WC tested up to:      10.3
  *

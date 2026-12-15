@@ -47,7 +47,7 @@ class Wizard {
 	 * The page, reachable by address only.
 	 */
 	public static function menu() {
-		add_submenu_page( 'woocommerce', __( 'LabelFill setup', 'labelfill' ), __( 'LabelFill setup', 'labelfill' ), 'manage_woocommerce', self::PAGE, array( __CLASS__, 'render' ) );
+		add_submenu_page( 'woocommerce', __( 'LabelFill setup', 'facilo-labelfill' ), __( 'LabelFill setup', 'facilo-labelfill' ), 'manage_woocommerce', self::PAGE, array( __CLASS__, 'render' ) );
 	}
 
 	/**
@@ -79,7 +79,7 @@ class Wizard {
 	public static function save() {
 		check_admin_referer( 'labelfill_wizard' );
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'You are not allowed to do this.', 'labelfill' ) );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'facilo-labelfill' ) );
 		}
 		$step = isset( $_POST['step'] ) ? absint( $_POST['step'] ) : 1;
 		if ( 1 === $step ) {
@@ -106,11 +106,11 @@ class Wizard {
 	public static function ajax_try() {
 		check_ajax_referer( 'labelfill', 'nonce' );
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'labelfill' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'facilo-labelfill' ) ), 403 );
 		}
 		$number = isset( $_POST['number'] ) ? Api::parse_number( sanitize_text_field( wp_unslash( $_POST['number'] ) ) ) : '';
 		if ( '' === $number ) {
-			wp_send_json_error( array( 'message' => __( 'This is not a valid EPREL number. Copy the number from the label or the link in the QR code.', 'labelfill' ) ) );
+			wp_send_json_error( array( 'message' => __( 'This is not a valid EPREL number. Copy the number from the label or the link in the QR code.', 'facilo-labelfill' ) ) );
 		}
 		$r = Api::fetch( $number, array( Api::lang() ) );
 		if ( empty( $r['class'] ) ) {
@@ -120,7 +120,7 @@ class Wizard {
 					'checked' => time(),
 				)
 			);
-			wp_send_json_error( array( 'message' => $msg ? $msg[1] : __( 'Something went wrong. Try again in a moment.', 'labelfill' ) ) );
+			wp_send_json_error( array( 'message' => $msg ? $msg[1] : __( 'Something went wrong. Try again in a moment.', 'facilo-labelfill' ) ) );
 		}
 		$show = array(
 			'class' => $r['class'],
@@ -132,8 +132,8 @@ class Wizard {
 		);
 		$html = '<div class="labelfill-shopc"><span class="labelfill-shopc__im"></span><div><b>' . esc_html( trim( $r['supplier'] . ' ' . $r['model'] ) ) . '</b>'
 			. '<div class="labelfill-shopc__pr"><span>' . wp_kses_post( wc_price( 99 ) ) . '</span>' . Display::button( $show ) . '</div>'
-			. ( $show['sheet'] ? '<a href="' . esc_url( $show['sheet'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Product information sheet', 'labelfill' ) . '</a>' : '' )
-			. '</div></div><p class="description">' . esc_html__( 'Tap the arrow to open the label, as your customer will.', 'labelfill' ) . '</p>';
+			. ( $show['sheet'] ? '<a href="' . esc_url( $show['sheet'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Product information sheet', 'facilo-labelfill' ) . '</a>' : '' )
+			. '</div></div><p class="description">' . esc_html__( 'Tap the arrow to open the label, as your customer will.', 'facilo-labelfill' ) . '</p>';
 		wp_send_json_success( array( 'html' => $html ) );
 	}
 
@@ -149,17 +149,17 @@ class Wizard {
 		$step = in_array( $step, array( '1', '2', '3', 'done' ), true ) ? $step : '1';
 		$s    = Settings::get();
 		$num  = 'done' === $step ? 4 : (int) $step;
-		echo '<div class="wrap labelfill-wrap labelfill-wizard"><h1 class="labelfill-title">' . esc_html__( 'Get your energy labels in order in two minutes', 'labelfill' ) . '</h1>';
+		echo '<div class="wrap labelfill-wrap labelfill-wizard"><h1 class="labelfill-title">' . esc_html__( 'Get your energy labels in order in two minutes', 'facilo-labelfill' ) . '</h1>';
 		echo '<ol class="labelfill-steps">';
-		foreach ( array( __( 'Categories', 'labelfill' ), __( 'Arrow', 'labelfill' ), __( 'Try it', 'labelfill' ) ) as $i => $name ) {
+		foreach ( array( __( 'Categories', 'facilo-labelfill' ), __( 'Arrow', 'facilo-labelfill' ), __( 'Try it', 'facilo-labelfill' ) ) as $i => $name ) {
 			$cls = $i + 1 < $num ? 'is-done' : ( $i + 1 === $num ? 'is-on' : '' );
 			echo '<li class="' . esc_attr( $cls ) . '"><span>' . (int) ( $i + 1 ) . '</span>' . esc_html( $name ) . '</li>';
 		}
 		echo '</ol><div class="labelfill-card">';
 
 		if ( 'done' === $step ) {
-			echo '<h2>' . esc_html__( 'Done. Open any product and paste its EPREL number.', 'labelfill' ) . '</h2>';
-			echo '<p><a class="button button-primary labelfill-btn" href="' . esc_url( admin_url( 'edit.php?post_type=product' ) ) . '">' . esc_html__( 'Go to products', 'labelfill' ) . '</a> <a class="button" href="' . esc_url( Settings::url() ) . '">' . esc_html__( 'Settings', 'labelfill' ) . '</a></p></div></div>';
+			echo '<h2>' . esc_html__( 'Done. Open any product and paste its EPREL number.', 'facilo-labelfill' ) . '</h2>';
+			echo '<p><a class="button button-primary labelfill-btn" href="' . esc_url( admin_url( 'edit.php?post_type=product' ) ) . '">' . esc_html__( 'Go to products', 'facilo-labelfill' ) . '</a> <a class="button" href="' . esc_url( Settings::url() ) . '">' . esc_html__( 'Settings', 'facilo-labelfill' ) . '</a></p></div></div>';
 			return;
 		}
 
@@ -167,24 +167,24 @@ class Wizard {
 		wp_nonce_field( 'labelfill_wizard' );
 		echo '<input type="hidden" name="action" value="labelfill_wizard"><input type="hidden" name="step" value="' . esc_attr( $step ) . '">';
 		if ( '1' === $step ) {
-			echo '<h2>' . esc_html__( 'Which categories carry an energy label?', 'labelfill' ) . '</h2><p class="description">' . esc_html__( 'For example: lighting, TVs, appliances, tyres, phones and tablets.', 'labelfill' ) . '</p>';
+			echo '<h2>' . esc_html__( 'Which categories carry an energy label?', 'facilo-labelfill' ) . '</h2><p class="description">' . esc_html__( 'For example: lighting, TVs, appliances, tyres, phones and tablets.', 'facilo-labelfill' ) . '</p>';
 			Settings::category_boxes( $s['categories'] );
 		} elseif ( '2' === $step ) {
-			echo '<h2>' . esc_html__( 'Where does the arrow go?', 'labelfill' ) . '</h2><fieldset class="labelfill-choices">';
+			echo '<h2>' . esc_html__( 'Where does the arrow go?', 'facilo-labelfill' ) . '</h2><fieldset class="labelfill-choices">';
 			foreach ( array(
-				'after' => __( 'Next to the price', 'labelfill' ),
-				'below' => __( 'Below the price', 'labelfill' ),
+				'after' => __( 'Next to the price', 'facilo-labelfill' ),
+				'below' => __( 'Below the price', 'facilo-labelfill' ),
 			) as $key => $name ) {
 				echo '<label class="labelfill-choice"><input type="radio" name="position" value="' . esc_attr( $key ) . '"' . checked( $s['position'], $key, false ) . '><span class="labelfill-choice__demo is-' . esc_attr( $key ) . '"><span>' . wp_kses_post( wc_price( 89 ) ) . '</span>' . wp_kses( Arrow::svg( 'C', 'A_G' ), Arrow::allowed() ) . '</span>' . esc_html( $name ) . '</label>';
 			}
-			echo '</fieldset><p><label><input type="checkbox" name="lists" value="1"' . checked( $s['lists'], 1, false ) . '> ' . esc_html__( 'Also show it in the shop and category pages', 'labelfill' ) . '</label></p><p class="description">' . esc_html__( 'The law asks for the arrow next to every price, in lists too.', 'labelfill' ) . '</p>';
+			echo '</fieldset><p><label><input type="checkbox" name="lists" value="1"' . checked( $s['lists'], 1, false ) . '> ' . esc_html__( 'Also show it in the shop and category pages', 'facilo-labelfill' ) . '</label></p><p class="description">' . esc_html__( 'The law asks for the arrow next to every price, in lists too.', 'facilo-labelfill' ) . '</p>';
 		} else {
-			echo '<h2>' . esc_html__( 'Try it with a real product', 'labelfill' ) . '</h2>';
-			echo '<div class="labelfill-row"><label class="screen-reader-text" for="labelfill-try">' . esc_html__( 'EPREL registration number', 'labelfill' ) . '</label><input type="text" class="labelfill-in" id="labelfill-try" placeholder="https://eprel.ec.europa.eu/qr/…" autocomplete="off"><button type="button" class="labelfill-go labelfill-trygo">' . esc_html__( 'See how it looks', 'labelfill' ) . '</button></div>';
-			echo '<p class="labelfill-help">' . esc_html__( 'You\'ll find it on the label, next to the QR code, or in the QR code\'s link (eprel.ec.europa.eu/qr/…).', 'labelfill' ) . '</p><div class="labelfill-tryout" aria-live="polite"></div>';
+			echo '<h2>' . esc_html__( 'Try it with a real product', 'facilo-labelfill' ) . '</h2>';
+			echo '<div class="labelfill-row"><label class="screen-reader-text" for="labelfill-try">' . esc_html__( 'EPREL registration number', 'facilo-labelfill' ) . '</label><input type="text" class="labelfill-in" id="labelfill-try" placeholder="https://eprel.ec.europa.eu/qr/…" autocomplete="off"><button type="button" class="labelfill-go labelfill-trygo">' . esc_html__( 'See how it looks', 'facilo-labelfill' ) . '</button></div>';
+			echo '<p class="labelfill-help">' . esc_html__( 'You\'ll find it on the label, next to the QR code, or in the QR code\'s link (eprel.ec.europa.eu/qr/…).', 'facilo-labelfill' ) . '</p><div class="labelfill-tryout" aria-live="polite"></div>';
 		}
 		echo '<p class="labelfill-nav">';
-		submit_button( '3' === $step ? __( 'Finish', 'labelfill' ) : __( 'Continue', 'labelfill' ), 'primary labelfill-btn', 'submit', false );
-		echo ' <a class="labelfill-skip" href="' . esc_url( Settings::url() ) . '">' . esc_html__( 'Skip the wizard', 'labelfill' ) . '</a></p></form></div></div>';
+		submit_button( '3' === $step ? __( 'Finish', 'facilo-labelfill' ) : __( 'Continue', 'facilo-labelfill' ), 'primary labelfill-btn', 'submit', false );
+		echo ' <a class="labelfill-skip" href="' . esc_url( Settings::url() ) . '">' . esc_html__( 'Skip the wizard', 'facilo-labelfill' ) . '</a></p></form></div></div>';
 	}
 }

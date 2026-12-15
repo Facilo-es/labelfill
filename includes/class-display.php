@@ -111,7 +111,7 @@ class Display {
 		$tyre = '';
 		if ( 'tyres' === $show['group'] ) {
 			/* translators: %s: fuel efficiency class */
-			$tyre = sprintf( __( 'Fuel efficiency class %s', 'labelfill' ), $show['class'] );
+			$tyre = sprintf( __( 'Fuel efficiency class %s', 'facilo-labelfill' ), $show['class'] );
 		}
 		return '<button type="button" class="labelfill-arrow ' . esc_attr( $extra ) . '" aria-haspopup="dialog" aria-label="' . esc_attr( Arrow::label( $show['class'], $show['scale'] ) ) . '"'
 			. ' data-lf-label="' . esc_url( $show['label'] ) . '" data-lf-sheet="' . esc_url( $show['sheet'] ) . '" data-lf-extra="' . esc_attr( $tyre ) . '" data-lf-src="' . esc_attr( isset( $show['src'] ) ? $show['src'] : 'eprel' ) . '">'
@@ -145,7 +145,7 @@ class Display {
 		}
 		$out = $html . ( 'below' === $s['position'] ? '<span class="labelfill-row">' . $button . '</span>' : ' ' . $button );
 		if ( $main && ! empty( $s['sheet_link'] ) && '' !== $show['sheet'] ) {
-			$out .= '<span class="labelfill-sheetline"><a class="labelfill-sheetlink" href="' . esc_url( $show['sheet'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Product information sheet', 'labelfill' ) . '</a></span>';
+			$out .= '<span class="labelfill-sheetline"><a class="labelfill-sheetlink" href="' . esc_url( $show['sheet'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Product information sheet', 'facilo-labelfill' ) . '</a></span>';
 		}
 		return $out;
 	}

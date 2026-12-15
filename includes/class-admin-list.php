@@ -36,11 +36,11 @@ class AdminList {
 		foreach ( $columns as $key => $name ) {
 			$out[ $key ] = $name;
 			if ( 'price' === $key ) {
-				$out['labelfill'] = __( 'Class', 'labelfill' );
+				$out['labelfill'] = __( 'Class', 'facilo-labelfill' );
 			}
 		}
 		if ( ! isset( $out['labelfill'] ) ) {
-			$out['labelfill'] = __( 'Class', 'labelfill' );
+			$out['labelfill'] = __( 'Class', 'facilo-labelfill' );
 		}
 		return $out;
 	}
@@ -104,12 +104,12 @@ class AdminList {
 			return;
 		}
 		$options = array(
-			''         => __( 'Energy label: all', 'labelfill' ),
-			'none'     => __( 'No number', 'labelfill' ),
-			'problems' => __( 'With problems', 'labelfill' ),
-			'changed'  => __( 'Changed', 'labelfill' ),
+			''         => __( 'Energy label: all', 'facilo-labelfill' ),
+			'none'     => __( 'No number', 'facilo-labelfill' ),
+			'problems' => __( 'With problems', 'facilo-labelfill' ),
+			'changed'  => __( 'Changed', 'facilo-labelfill' ),
 		);
-		echo '<label class="screen-reader-text" for="labelfill-state">' . esc_html__( 'Energy label', 'labelfill' ) . '</label><select name="labelfill_state" id="labelfill-state">';
+		echo '<label class="screen-reader-text" for="labelfill-state">' . esc_html__( 'Energy label', 'facilo-labelfill' ) . '</label><select name="labelfill_state" id="labelfill-state">';
 		foreach ( $options as $value => $name ) {
 			echo '<option value="' . esc_attr( $value ) . '"' . selected( self::state(), $value, false ) . '>' . esc_html( $name ) . '</option>';
 		}
@@ -197,7 +197,7 @@ class AdminList {
 	 */
 	public static function row_action( $actions, $post ) {
 		if ( 'product' === $post->post_type && current_user_can( 'edit_post', $post->ID ) && '' !== (string) get_post_meta( $post->ID, '_labelfill_reg', true ) ) {
-			$actions['labelfill'] = '<button type="button" class="button-link labelfill-rowfill" data-lf-id="' . esc_attr( $post->ID ) . '">' . esc_html__( 'Fill from EPREL', 'labelfill' ) . '</button>';
+			$actions['labelfill'] = '<button type="button" class="button-link labelfill-rowfill" data-lf-id="' . esc_attr( $post->ID ) . '">' . esc_html__( 'Fill from EPREL', 'facilo-labelfill' ) . '</button>';
 		}
 		return $actions;
 	}

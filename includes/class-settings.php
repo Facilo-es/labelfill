@@ -87,7 +87,7 @@ class Settings {
 	 * @return array
 	 */
 	public static function links( $links ) {
-		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'labelfill' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Settings', 'facilo-labelfill' ) . '</a>' );
 		return $links;
 	}
 
@@ -119,7 +119,7 @@ class Settings {
 	 */
 	public static function our_screen() {
 		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
-		return $screen && ( false !== strpos( $screen->id, 'labelfill' ) || ( 'product' === $screen->post_type && in_array( $screen->base, array( 'edit', 'post' ), true ) ) );
+		return $screen && ( false !== strpos( $screen->id, 'facilo-labelfill' ) || ( 'product' === $screen->post_type && in_array( $screen->base, array( 'edit', 'post' ), true ) ) );
 	}
 
 	/**
@@ -141,11 +141,11 @@ class Settings {
 				'ajax'  => admin_url( 'admin-ajax.php' ),
 				'nonce' => wp_create_nonce( 'labelfill' ),
 				'i18n'  => array(
-					'loading'  => __( 'Looking it up in EPREL…', 'labelfill' ),
-					'invalid'  => __( 'This is not a valid EPREL number. Copy the number from the label or the link in the QR code.', 'labelfill' ),
-					'failed'   => __( 'Something went wrong. Try again in a moment.', 'labelfill' ),
-					'pickFile' => __( 'Choose a file', 'labelfill' ),
-					'use'      => __( 'Use this file', 'labelfill' ),
+					'loading'  => __( 'Looking it up in EPREL…', 'facilo-labelfill' ),
+					'invalid'  => __( 'This is not a valid EPREL number. Copy the number from the label or the link in the QR code.', 'facilo-labelfill' ),
+					'failed'   => __( 'Something went wrong. Try again in a moment.', 'facilo-labelfill' ),
+					'pickFile' => __( 'Choose a file', 'facilo-labelfill' ),
+					'use'      => __( 'Use this file', 'facilo-labelfill' ),
 				),
 			)
 		);
@@ -171,10 +171,10 @@ class Settings {
 			echo '<div class="notice notice-warning labelfill-notice"><p>';
 			printf(
 				/* translators: %d: number of products */
-				esc_html( _n( 'LabelFill: %d product changed in EPREL.', 'LabelFill: %d products changed in EPREL.', $changed, 'labelfill' ) ),
+				esc_html( _n( 'LabelFill: %d product changed in EPREL.', 'LabelFill: %d products changed in EPREL.', $changed, 'facilo-labelfill' ) ),
 				(int) $changed
 			);
-			echo ' <a href="' . esc_url( $link ) . '">' . esc_html__( 'Review them.', 'labelfill' ) . '</a></p></div>';
+			echo ' <a href="' . esc_url( $link ) . '">' . esc_html__( 'Review them.', 'facilo-labelfill' ) . '</a></p></div>';
 		}
 		$s = self::get();
 		if ( class_exists( 'LabelFill\\Pro\\Plugin' ) || ! empty( $s['pro_note_dismissed'] ) || ! $s['installed'] || time() - $s['installed'] < 14 * DAY_IN_SECONDS ) {
@@ -184,7 +184,7 @@ class Settings {
 			return;
 		}
 		$dismiss = wp_nonce_url( admin_url( 'admin-post.php?action=labelfill_dismiss' ), 'labelfill_dismiss' );
-		echo '<div class="notice notice-info labelfill-notice"><p>' . esc_html__( 'Your catalogue is large: LabelFill Pro fills it in one go and checks all of it every week.', 'labelfill' ) . ' <a href="' . esc_url( self::url( 'pro' ) ) . '">' . esc_html__( 'See what Pro adds', 'labelfill' ) . '</a> · <a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Dismiss', 'labelfill' ) . '</a></p></div>';
+		echo '<div class="notice notice-info labelfill-notice"><p>' . esc_html__( 'Your catalogue is large: LabelFill Pro fills it in one go and checks all of it every week.', 'facilo-labelfill' ) . ' <a href="' . esc_url( self::url( 'pro' ) ) . '">' . esc_html__( 'See what Pro adds', 'facilo-labelfill' ) . '</a> · <a href="' . esc_url( $dismiss ) . '">' . esc_html__( 'Dismiss', 'facilo-labelfill' ) . '</a></p></div>';
 	}
 
 	/**
@@ -205,7 +205,7 @@ class Settings {
 	public static function save() {
 		check_admin_referer( 'labelfill_settings' );
 		if ( ! current_user_can( 'manage_woocommerce' ) ) {
-			wp_die( esc_html__( 'You are not allowed to do this.', 'labelfill' ) );
+			wp_die( esc_html__( 'You are not allowed to do this.', 'facilo-labelfill' ) );
 		}
 		$position = isset( $_POST['position'] ) ? sanitize_key( wp_unslash( $_POST['position'] ) ) : 'after';
 		$cats     = isset( $_POST['categories'] ) ? array_map( 'absint', (array) wp_unslash( $_POST['categories'] ) ) : array();
@@ -230,7 +230,7 @@ class Settings {
 	 * @return array<string,string>
 	 */
 	public static function tabs() {
-		$tabs = array( '' => __( 'Settings', 'labelfill' ) );
+		$tabs = array( '' => __( 'Settings', 'facilo-labelfill' ) );
 		$tabs = apply_filters( 'labelfill_tabs', $tabs );
 		if ( ! class_exists( 'LabelFill\\Pro\\Plugin' ) ) {
 			$tabs['pro'] = 'Pro';
@@ -263,7 +263,7 @@ class Settings {
 		} else {
 			do_action( 'labelfill_tab_' . $tab );
 		}
-		echo '<p class="labelfill-help labelfill-disclaimer">' . esc_html__( 'Data from EPREL, the European Commission’s product registry. LabelFill is not affiliated with, endorsed or sponsored by the European Commission or EPREL.', 'labelfill' ) . '</p>';
+		echo '<p class="labelfill-help labelfill-disclaimer">' . esc_html__( 'Data from EPREL, the European Commission’s product registry. LabelFill is not affiliated with, endorsed or sponsored by the European Commission or EPREL.', 'facilo-labelfill' ) . '</p>';
 		echo '</div>';
 	}
 
@@ -274,7 +274,7 @@ class Settings {
 		$s = self::get();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only.
 		if ( ! empty( $_GET['saved'] ) ) {
-			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'labelfill' ) . '</p></div>';
+			echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'facilo-labelfill' ) . '</p></div>';
 		}
 		$n     = Refresh::count_numbered();
 		$batch = Refresh::batch_size( $n );
@@ -283,44 +283,44 @@ class Settings {
 		echo '<input type="hidden" name="action" value="labelfill_settings">';
 		echo '<table class="form-table" role="presentation"><tbody>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Where does the arrow go?', 'labelfill' ) . '</th><td><fieldset>';
+		echo '<tr><th scope="row">' . esc_html__( 'Where does the arrow go?', 'facilo-labelfill' ) . '</th><td><fieldset>';
 		foreach ( array(
-			'after' => __( 'Next to the price', 'labelfill' ),
-			'below' => __( 'Below the price', 'labelfill' ),
+			'after' => __( 'Next to the price', 'facilo-labelfill' ),
+			'below' => __( 'Below the price', 'facilo-labelfill' ),
 		) as $key => $name ) {
 			echo '<label class="labelfill-radio"><input type="radio" name="position" value="' . esc_attr( $key ) . '"' . checked( $s['position'], $key, false ) . '> ' . esc_html( $name ) . '</label><br>';
 		}
 		echo '</fieldset></td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Shop and categories', 'labelfill' ) . '</th><td><label><input type="checkbox" name="lists" value="1"' . checked( $s['lists'], 1, false ) . '> ' . esc_html__( 'Also show the arrow in the shop and category pages', 'labelfill' ) . '</label><p class="description">' . esc_html__( 'The law asks for the arrow next to every price, in lists too.', 'labelfill' ) . '</p></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Shop and categories', 'facilo-labelfill' ) . '</th><td><label><input type="checkbox" name="lists" value="1"' . checked( $s['lists'], 1, false ) . '> ' . esc_html__( 'Also show the arrow in the shop and category pages', 'facilo-labelfill' ) . '</label><p class="description">' . esc_html__( 'The law asks for the arrow next to every price, in lists too.', 'facilo-labelfill' ) . '</p></td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Product information sheet', 'labelfill' ) . '</th><td><label><input type="checkbox" name="sheet_link" value="1"' . checked( $s['sheet_link'], 1, false ) . '> ' . esc_html__( 'Show the sheet link under the price on the product page', 'labelfill' ) . '</label></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Product information sheet', 'facilo-labelfill' ) . '</th><td><label><input type="checkbox" name="sheet_link" value="1"' . checked( $s['sheet_link'], 1, false ) . '> ' . esc_html__( 'Show the sheet link under the price on the product page', 'facilo-labelfill' ) . '</label></td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Categories with an energy label', 'labelfill' ) . '</th><td>';
+		echo '<tr><th scope="row">' . esc_html__( 'Categories with an energy label', 'facilo-labelfill' ) . '</th><td>';
 		self::category_boxes( $s['categories'] );
-		echo '<p class="description">' . esc_html__( 'Used to count the products that still need a number.', 'labelfill' ) . '</p></td></tr>';
+		echo '<p class="description">' . esc_html__( 'Used to count the products that still need a number.', 'facilo-labelfill' ) . '</p></td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Source line', 'labelfill' ) . '</th><td><p>' . esc_html__( 'Source: EPREL, European Commission', 'labelfill' ) . '</p><p class="description">' . esc_html__( 'Always shown under the label, as the EPREL terms ask.', 'labelfill' ) . '</p></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Source line', 'facilo-labelfill' ) . '</th><td><p>' . esc_html__( 'Source: EPREL, European Commission', 'facilo-labelfill' ) . '</p><p class="description">' . esc_html__( 'Always shown under the label, as the EPREL terms ask.', 'facilo-labelfill' ) . '</p></td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'Keeping data current', 'labelfill' ) . '</th><td><p>';
+		echo '<tr><th scope="row">' . esc_html__( 'Keeping data current', 'facilo-labelfill' ) . '</th><td><p>';
 		printf(
 			/* translators: 1: products with a number, 2: products checked a day */
-			esc_html__( '%1$d products with a number. LabelFill checks %2$d a day against EPREL, so each one is checked at least every 30 days.', 'labelfill' ),
+			esc_html__( '%1$d products with a number. LabelFill checks %2$d a day against EPREL, so each one is checked at least every 30 days.', 'facilo-labelfill' ),
 			(int) $n,
 			(int) $batch
 		);
 		echo '</p>';
 		if ( $n > 6000 ) {
-			echo '<p class="description">' . esc_html__( 'Your catalogue is large: LabelFill Pro checks all of it every week.', 'labelfill' ) . '</p>';
+			echo '<p class="description">' . esc_html__( 'Your catalogue is large: LabelFill Pro checks all of it every week.', 'facilo-labelfill' ) . '</p>';
 		}
 		echo '</td></tr>';
 
-		echo '<tr><th scope="row">' . esc_html__( 'On uninstall', 'labelfill' ) . '</th><td><label><input type="checkbox" name="delete_data" value="1"' . checked( $s['delete_data'], 1, false ) . '> ' . esc_html__( 'Delete all LabelFill data when the plugin is deleted', 'labelfill' ) . '</label></td></tr>';
-		echo '<tr><th scope="row">' . esc_html__( 'Troubleshooting', 'labelfill' ) . '</th><td><label><input type="checkbox" name="debug" value="1"' . checked( $s['debug'], 1, false ) . '> ' . esc_html__( 'Log unexpected EPREL answers (WooCommerce > Status > Logs)', 'labelfill' ) . '</label></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'On uninstall', 'facilo-labelfill' ) . '</th><td><label><input type="checkbox" name="delete_data" value="1"' . checked( $s['delete_data'], 1, false ) . '> ' . esc_html__( 'Delete all LabelFill data when the plugin is deleted', 'facilo-labelfill' ) . '</label></td></tr>';
+		echo '<tr><th scope="row">' . esc_html__( 'Troubleshooting', 'facilo-labelfill' ) . '</th><td><label><input type="checkbox" name="debug" value="1"' . checked( $s['debug'], 1, false ) . '> ' . esc_html__( 'Log unexpected EPREL answers (WooCommerce > Status > Logs)', 'facilo-labelfill' ) . '</label></td></tr>';
 
 		echo '</tbody></table>';
-		submit_button( __( 'Save changes', 'labelfill' ), 'primary labelfill-btn' );
-		echo ' <a class="button" href="' . esc_url( Wizard::url() ) . '">' . esc_html__( 'Run the setup wizard again', 'labelfill' ) . '</a>';
+		submit_button( __( 'Save changes', 'facilo-labelfill' ), 'primary labelfill-btn' );
+		echo ' <a class="button" href="' . esc_url( Wizard::url() ) . '">' . esc_html__( 'Run the setup wizard again', 'facilo-labelfill' ) . '</a>';
 		echo '</form>';
 	}
 
@@ -338,7 +338,7 @@ class Settings {
 			)
 		);
 		if ( is_wp_error( $terms ) || ! $terms ) {
-			echo '<p>' . esc_html__( 'No product categories yet.', 'labelfill' ) . '</p>';
+			echo '<p>' . esc_html__( 'No product categories yet.', 'facilo-labelfill' ) . '</p>';
 			return;
 		}
 		echo '<div class="labelfill-cats">';
@@ -353,19 +353,19 @@ class Settings {
 	 */
 	private static function render_pro() {
 		$lines = array(
-			__( 'Fills thousands of products at once, from a field, a link or your supplier\'s CSV.', 'labelfill' ),
-			__( 'Checks your whole catalogue every week and emails you only when something changed.', 'labelfill' ),
-			__( 'Tells you which products are missing a label, with the share of your catalogue covered.', 'labelfill' ),
-			__( 'Keeps labels and sheets on your own site: faster, and no shopper data sent to third parties.', 'labelfill' ),
-			__( 'Sheets in each shopper\'s language with WPML, Polylang or TranslatePress.', 'labelfill' ),
-			__( 'Arrow and window styles, and fields ready for Google Shopping.', 'labelfill' ),
+			__( 'Fills thousands of products at once, from a field, a link or your supplier\'s CSV.', 'facilo-labelfill' ),
+			__( 'Checks your whole catalogue every week and emails you only when something changed.', 'facilo-labelfill' ),
+			__( 'Tells you which products are missing a label, with the share of your catalogue covered.', 'facilo-labelfill' ),
+			__( 'Keeps labels and sheets on your own site: faster, and no shopper data sent to third parties.', 'facilo-labelfill' ),
+			__( 'Sheets in each shopper\'s language with WPML, Polylang or TranslatePress.', 'facilo-labelfill' ),
+			__( 'Arrow and window styles, and fields ready for Google Shopping.', 'facilo-labelfill' ),
 		);
-		echo '<div class="labelfill-card labelfill-pro"><h2>' . esc_html__( 'Your whole catalogue, filled by itself', 'labelfill' ) . '</h2><ul class="labelfill-ticks">';
+		echo '<div class="labelfill-card labelfill-pro"><h2>' . esc_html__( 'Your whole catalogue, filled by itself', 'facilo-labelfill' ) . '</h2><ul class="labelfill-ticks">';
 		foreach ( $lines as $line ) {
 			echo '<li>' . esc_html( $line ) . '</li>';
 		}
-		echo '</ul><p class="labelfill-price">' . esc_html__( 'USD 39 a year for one shop · USD 99 a year for up to 5 shops', 'labelfill' ) . '</p>';
-		echo '<p><a class="button button-primary labelfill-btn" href="' . esc_url( self::PRO ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get LabelFill Pro', 'labelfill' ) . '</a></p>';
-		echo '<p class="description">' . esc_html__( 'Secure payment. 14 days to get your money back.', 'labelfill' ) . '</p></div>';
+		echo '</ul><p class="labelfill-price">' . esc_html__( 'USD 39 a year for one shop · USD 99 a year for up to 5 shops', 'facilo-labelfill' ) . '</p>';
+		echo '<p><a class="button button-primary labelfill-btn" href="' . esc_url( self::PRO ) . '" target="_blank" rel="noopener">' . esc_html__( 'Get LabelFill Pro', 'facilo-labelfill' ) . '</a></p>';
+		echo '<p class="description">' . esc_html__( 'Secure payment. 14 days to get your money back.', 'facilo-labelfill' ) . '</p></div>';
 	}
 }

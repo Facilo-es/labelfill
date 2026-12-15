@@ -1,4 +1,4 @@
-=== LabelFill – EU Energy Label (EPREL) for WooCommerce ===
+=== Facilo LabelFill for WooCommerce ===
 Contributors: facilo
 Tags: energy label, eprel, etiqueta energetica, energielabel, woocommerce
 Requires at least: 6.4

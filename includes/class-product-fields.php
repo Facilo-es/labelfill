@@ -41,7 +41,7 @@ class ProductFields {
 	 * Adds the box.
 	 */
 	public static function add_box() {
-		add_meta_box( 'labelfill', __( 'Energy label', 'labelfill' ), array( __CLASS__, 'render' ), 'product', 'normal', 'high' );
+		add_meta_box( 'labelfill', __( 'Energy label', 'facilo-labelfill' ), array( __CLASS__, 'render' ), 'product', 'normal', 'high' );
 	}
 
 	/**
@@ -52,20 +52,20 @@ class ProductFields {
 	 */
 	public static function group_name( $group ) {
 		$names = array(
-			'lightsources'                               => __( 'Light sources', 'labelfill' ),
-			'electronicdisplays'                         => __( 'Electronic displays', 'labelfill' ),
-			'washingmachines2019'                        => __( 'Washing machines', 'labelfill' ),
-			'washerdriers2019'                           => __( 'Washer-dryers', 'labelfill' ),
-			'dishwashers2019'                            => __( 'Dishwashers', 'labelfill' ),
-			'refrigeratingappliances2019'                => __( 'Fridges and freezers', 'labelfill' ),
-			'refrigeratingappliancesdirectsalesfunction' => __( 'Fridges with a direct sales function', 'labelfill' ),
-			'tyres'                                      => __( 'Tyres', 'labelfill' ),
-			'tumbledriers'                               => __( 'Tumble dryers', 'labelfill' ),
-			'ovens'                                      => __( 'Ovens', 'labelfill' ),
-			'rangehoods'                                 => __( 'Range hoods', 'labelfill' ),
-			'airconditioners'                            => __( 'Air conditioners', 'labelfill' ),
-			'smartphonestablets20231669'                 => __( 'Smartphones and tablets', 'labelfill' ),
-			'winestoragecabinets'                        => __( 'Wine storage cabinets', 'labelfill' ),
+			'lightsources'                               => __( 'Light sources', 'facilo-labelfill' ),
+			'electronicdisplays'                         => __( 'Electronic displays', 'facilo-labelfill' ),
+			'washingmachines2019'                        => __( 'Washing machines', 'facilo-labelfill' ),
+			'washerdriers2019'                           => __( 'Washer-dryers', 'facilo-labelfill' ),
+			'dishwashers2019'                            => __( 'Dishwashers', 'facilo-labelfill' ),
+			'refrigeratingappliances2019'                => __( 'Fridges and freezers', 'facilo-labelfill' ),
+			'refrigeratingappliancesdirectsalesfunction' => __( 'Fridges with a direct sales function', 'facilo-labelfill' ),
+			'tyres'                                      => __( 'Tyres', 'facilo-labelfill' ),
+			'tumbledriers'                               => __( 'Tumble dryers', 'facilo-labelfill' ),
+			'ovens'                                      => __( 'Ovens', 'facilo-labelfill' ),
+			'rangehoods'                                 => __( 'Range hoods', 'facilo-labelfill' ),
+			'airconditioners'                            => __( 'Air conditioners', 'facilo-labelfill' ),
+			'smartphonestablets20231669'                 => __( 'Smartphones and tablets', 'facilo-labelfill' ),
+			'winestoragecabinets'                        => __( 'Wine storage cabinets', 'facilo-labelfill' ),
 		);
 		return isset( $names[ $group ] ) ? $names[ $group ] : $group;
 	}
@@ -78,18 +78,18 @@ class ProductFields {
 	 */
 	public static function pill( $d ) {
 		if ( '' === $d['reg'] && 'manual' !== $d['status'] ) {
-			return array( 'off', __( 'No number', 'labelfill' ) );
+			return array( 'off', __( 'No number', 'facilo-labelfill' ) );
 		}
 		$map = array(
-			'ok'         => array( 'ok', __( 'Up to date', 'labelfill' ) ),
-			'not_found'  => array( 'bad', __( 'Not found', 'labelfill' ) ),
-			'unverified' => array( 'warn', __( 'Supplier not verified', 'labelfill' ) ),
-			'blocked'    => array( 'bad', __( 'Withdrawn', 'labelfill' ) ),
-			'error'      => array( 'warn', __( 'Error', 'labelfill' ) ),
-			'manual'     => array( 'ok', __( 'Manual', 'labelfill' ) ),
-			'changed'    => array( 'warn', __( 'Changed', 'labelfill' ) ),
+			'ok'         => array( 'ok', __( 'Up to date', 'facilo-labelfill' ) ),
+			'not_found'  => array( 'bad', __( 'Not found', 'facilo-labelfill' ) ),
+			'unverified' => array( 'warn', __( 'Supplier not verified', 'facilo-labelfill' ) ),
+			'blocked'    => array( 'bad', __( 'Withdrawn', 'facilo-labelfill' ) ),
+			'error'      => array( 'warn', __( 'Error', 'facilo-labelfill' ) ),
+			'manual'     => array( 'ok', __( 'Manual', 'facilo-labelfill' ) ),
+			'changed'    => array( 'warn', __( 'Changed', 'facilo-labelfill' ) ),
 		);
-		return isset( $map[ $d['status'] ] ) ? $map[ $d['status'] ] : array( 'off', __( 'Not checked yet', 'labelfill' ) );
+		return isset( $map[ $d['status'] ] ) ? $map[ $d['status'] ] : array( 'off', __( 'Not checked yet', 'facilo-labelfill' ) );
 	}
 
 	/**
@@ -103,15 +103,15 @@ class ProductFields {
 		switch ( $d['status'] ) {
 			case 'ok':
 				/* translators: %s: date of the last check */
-				return array( 'ok', sprintf( __( 'EPREL data up to date. Last checked: %s.', 'labelfill' ), $date ) );
+				return array( 'ok', sprintf( __( 'EPREL data up to date. Last checked: %s.', 'facilo-labelfill' ), $date ) );
 			case 'not_found':
-				return array( 'bad', __( 'EPREL has no product with that number. Check the number or ask your supplier for it.', 'labelfill' ) );
+				return array( 'bad', __( 'EPREL has no product with that number. Check the number or ask your supplier for it.', 'facilo-labelfill' ) );
 			case 'unverified':
-				return array( 'warn', __( 'The supplier of this model hasn\'t verified their identity in EPREL yet, so the record doesn\'t show its data. Fill it in by hand or ask your supplier to complete the verification.', 'labelfill' ) );
+				return array( 'warn', __( 'The supplier of this model hasn\'t verified their identity in EPREL yet, so the record doesn\'t show its data. Fill it in by hand or ask your supplier to complete the verification.', 'facilo-labelfill' ) );
 			case 'blocked':
-				return array( 'bad', __( 'EPREL has blocked this model. Check with your supplier before you keep selling it with this label.', 'labelfill' ) );
+				return array( 'bad', __( 'EPREL has blocked this model. Check with your supplier before you keep selling it with this label.', 'facilo-labelfill' ) );
 			case 'error':
-				return array( 'warn', __( 'EPREL isn\'t answering right now. We\'ve saved your number and will try again later. Your previous data is still shown.', 'labelfill' ) );
+				return array( 'warn', __( 'EPREL isn\'t answering right now. We\'ve saved your number and will try again later. Your previous data is still shown.', 'facilo-labelfill' ) );
 		}
 		return array();
 	}
@@ -128,17 +128,17 @@ class ProductFields {
 			return $lines;
 		}
 		$names = array(
-			'class' => __( 'the class', 'labelfill' ),
-			'scale' => __( 'the scale', 'labelfill' ),
-			'group' => __( 'the product group', 'labelfill' ),
-			'label' => __( 'the label', 'labelfill' ),
+			'class' => __( 'the class', 'facilo-labelfill' ),
+			'scale' => __( 'the scale', 'facilo-labelfill' ),
+			'group' => __( 'the product group', 'facilo-labelfill' ),
+			'label' => __( 'the label', 'facilo-labelfill' ),
 		);
 		$date  = wp_date( get_option( 'date_format' ), (int) $d['changes']['date'] );
 		foreach ( $d['changes']['list'] as $change ) {
-			$old = 'label' === $change['field'] ? __( 'the previous file', 'labelfill' ) : $change['old'];
-			$new = 'label' === $change['field'] ? __( 'a new file', 'labelfill' ) : $change['new'];
+			$old = 'label' === $change['field'] ? __( 'the previous file', 'facilo-labelfill' ) : $change['old'];
+			$new = 'label' === $change['field'] ? __( 'a new file', 'facilo-labelfill' ) : $change['new'];
 			/* translators: 1: date, 2: what changed, 3: old value, 4: new value */
-			$lines[] = sprintf( __( 'EPREL changed this product on %1$s: %2$s went from %3$s to %4$s.', 'labelfill' ), $date, isset( $names[ $change['field'] ] ) ? $names[ $change['field'] ] : $change['field'], $old, $new );
+			$lines[] = sprintf( __( 'EPREL changed this product on %1$s: %2$s went from %3$s to %4$s.', 'facilo-labelfill' ), $date, isset( $names[ $change['field'] ] ) ? $names[ $change['field'] ] : $change['field'], $old, $new );
 		}
 		return $lines;
 	}
@@ -160,7 +160,7 @@ class ProductFields {
 
 		$html = '<div class="labelfill-msgs" aria-live="polite">';
 		if ( ! empty( $shown['class'] ) && 'eprel' === $shown['src'] && in_array( $d['status'], array( 'ok', 'changed' ), true ) ) {
-			$html .= '<div class="labelfill-msg is-ok"><b>' . esc_html__( 'Check that the model matches your product.', 'labelfill' ) . '</b> ' . esc_html( 'ok' === $d['status'] && $msg ? $msg[1] : '' ) . '</div>';
+			$html .= '<div class="labelfill-msg is-ok"><b>' . esc_html__( 'Check that the model matches your product.', 'facilo-labelfill' ) . '</b> ' . esc_html( 'ok' === $d['status'] && $msg ? $msg[1] : '' ) . '</div>';
 		} elseif ( $msg ) {
 			$html .= '<div class="labelfill-msg is-' . esc_attr( $msg[0] ) . '">' . esc_html( $msg[1] ) . '</div>';
 		}
@@ -170,12 +170,12 @@ class ProductFields {
 			foreach ( $lines as $line ) {
 				$html .= '<li>' . esc_html( $line ) . '</li>';
 			}
-			$html .= '</ul><button type="button" class="button labelfill-reviewed" data-lf-id="' . esc_attr( $id ) . '">' . esc_html__( 'Mark as reviewed', 'labelfill' ) . '</button></div>';
+			$html .= '</ul><button type="button" class="button labelfill-reviewed" data-lf-id="' . esc_attr( $id ) . '">' . esc_html__( 'Mark as reviewed', 'facilo-labelfill' ) . '</button></div>';
 		}
 		if ( $eprel && isset( $eprel['class'] ) ) {
 			/* translators: 1: energy class found in EPREL, 2: supplier, 3: model */
-			$found = sprintf( __( 'EPREL has this number as class %1$s (%2$s %3$s). This product was filled in by hand. Replace your data with EPREL\'s?', 'labelfill' ), $eprel['class'], $eprel['supplier'], $eprel['model'] );
-			$html .= '<div class="labelfill-msg is-warn">' . esc_html( $found ) . ' <button type="button" class="button labelfill-replace">' . esc_html__( 'Replace with EPREL data', 'labelfill' ) . '</button></div>';
+			$found = sprintf( __( 'EPREL has this number as class %1$s (%2$s %3$s). This product was filled in by hand. Replace your data with EPREL\'s?', 'facilo-labelfill' ), $eprel['class'], $eprel['supplier'], $eprel['model'] );
+			$html .= '<div class="labelfill-msg is-warn">' . esc_html( $found ) . ' <button type="button" class="button labelfill-replace">' . esc_html__( 'Replace with EPREL data', 'facilo-labelfill' ) . '</button></div>';
 		}
 		$html .= '</div>';
 
@@ -187,13 +187,13 @@ class ProductFields {
 			}
 			$scale = Arrow::classes( $shown['scale'] );
 			$rows  = array(
-				__( 'Class', 'labelfill' )    => Arrow::svg( $shown['class'], $shown['scale'] ),
+				__( 'Class', 'facilo-labelfill' )    => Arrow::svg( $shown['class'], $shown['scale'] ),
 				/* translators: 1: best class, 2: worst class */
-				__( 'Scale', 'labelfill' )    => esc_html( $scale ? sprintf( __( '%1$s to %2$s', 'labelfill' ), $scale[0], end( $scale ) ) : '' ),
-				__( 'Group', 'labelfill' )    => esc_html( 'eprel' === $shown['src'] ? self::group_name( $d['group'] ) : __( 'Entered by hand', 'labelfill' ) ),
-				__( 'Supplier', 'labelfill' ) => esc_html( 'eprel' === $shown['src'] ? $d['supplier'] : '' ),
-				__( 'Model', 'labelfill' )    => esc_html( 'eprel' === $shown['src'] ? $d['model'] : '' ),
-				__( 'Sheet', 'labelfill' )    => $shown['sheet'] ? esc_html( $sheet_lang ? $sheet_lang : __( 'Yes', 'labelfill' ) ) . ' &#10003;' : esc_html__( 'None', 'labelfill' ),
+				__( 'Scale', 'facilo-labelfill' )    => esc_html( $scale ? sprintf( __( '%1$s to %2$s', 'facilo-labelfill' ), $scale[0], end( $scale ) ) : '' ),
+				__( 'Group', 'facilo-labelfill' )    => esc_html( 'eprel' === $shown['src'] ? self::group_name( $d['group'] ) : __( 'Entered by hand', 'facilo-labelfill' ) ),
+				__( 'Supplier', 'facilo-labelfill' ) => esc_html( 'eprel' === $shown['src'] ? $d['supplier'] : '' ),
+				__( 'Model', 'facilo-labelfill' )    => esc_html( 'eprel' === $shown['src'] ? $d['model'] : '' ),
+				__( 'Sheet', 'facilo-labelfill' )    => $shown['sheet'] ? esc_html( $sheet_lang ? $sheet_lang : __( 'Yes', 'facilo-labelfill' ) ) . ' &#10003;' : esc_html__( 'None', 'facilo-labelfill' ),
 			);
 			$html .= '<dl class="labelfill-data">';
 			foreach ( $rows as $dt => $dd ) {
@@ -207,18 +207,18 @@ class ProductFields {
 		$out['left'] = $html;
 
 		// What the shopper sees.
-		$html = '<div class="labelfill-preview"><div class="labelfill-preview__k"><span>' . esc_html__( 'What your customer sees', 'labelfill' ) . '</span><span>' . esc_html__( 'Product page and shop', 'labelfill' ) . '</span></div>';
+		$html = '<div class="labelfill-preview"><div class="labelfill-preview__k"><span>' . esc_html__( 'What your customer sees', 'facilo-labelfill' ) . '</span><span>' . esc_html__( 'Product page and shop', 'facilo-labelfill' ) . '</span></div>';
 		if ( ! empty( $shown['class'] ) ) {
 			$price = $product && '' !== $product->get_price() ? wc_price( wc_get_price_to_display( $product ) ) : '';
 			$html .= '<div class="labelfill-shopc">' . ( $product && $product->get_image_id() ? wp_get_attachment_image( $product->get_image_id(), 'thumbnail', false, array( 'class' => 'labelfill-shopc__im' ) ) : '<span class="labelfill-shopc__im"></span>' );
 			$html .= '<div><b>' . esc_html( $product ? $product->get_name() : '' ) . '</b><div class="labelfill-shopc__pr"><span>' . wp_kses_post( $price ) . '</span>' . Display::button( $shown ) . '</div>';
-			$html .= $shown['sheet'] ? '<a href="' . esc_url( $shown['sheet'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Product information sheet', 'labelfill' ) . '</a>' : '';
+			$html .= $shown['sheet'] ? '<a href="' . esc_url( $shown['sheet'] ) . '" target="_blank" rel="noopener">' . esc_html__( 'Product information sheet', 'facilo-labelfill' ) . '</a>' : '';
 			$html .= '</div></div>';
 			if ( $shown['label'] ) {
-				$html .= '<div class="labelfill-labw"><img src="' . esc_url( $shown['label'] ) . '" alt="' . esc_attr__( 'Energy label', 'labelfill' ) . '" loading="lazy"><p><b>' . esc_html__( 'Official label', 'labelfill' ) . '</b>' . esc_html( 'eprel' === $shown['src'] ? __( 'Opens when the customer taps the arrow. It comes from EPREL, so it\'s always the current one.', 'labelfill' ) : __( 'Opens when the customer taps the arrow.', 'labelfill' ) ) . '</p></div>';
+				$html .= '<div class="labelfill-labw"><img src="' . esc_url( $shown['label'] ) . '" alt="' . esc_attr__( 'Energy label', 'facilo-labelfill' ) . '" loading="lazy"><p><b>' . esc_html__( 'Official label', 'facilo-labelfill' ) . '</b>' . esc_html( 'eprel' === $shown['src'] ? __( 'Opens when the customer taps the arrow. It comes from EPREL, so it\'s always the current one.', 'facilo-labelfill' ) : __( 'Opens when the customer taps the arrow.', 'facilo-labelfill' ) ) . '</p></div>';
 			}
 		} else {
-			$html .= '<div class="labelfill-ghost">' . esc_html__( 'Paste the number and you\'ll see the arrow next to the price here.', 'labelfill' ) . '</div>';
+			$html .= '<div class="labelfill-ghost">' . esc_html__( 'Paste the number and you\'ll see the arrow next to the price here.', 'facilo-labelfill' ) . '</div>';
 		}
 		$html        .= '</div>';
 		$out['right'] = $html;
@@ -252,25 +252,25 @@ class ProductFields {
 		<div class="labelfill-box<?php echo $manual ? ' is-manual' : ''; ?>" data-lf-id="<?php echo esc_attr( $post->ID ); ?>">
 			<div class="labelfill-l">
 				<div class="labelfill-head">
-					<label class="labelfill-t" for="labelfill-reg"><?php esc_html_e( 'EPREL registration number', 'labelfill' ); ?></label>
+					<label class="labelfill-t" for="labelfill-reg"><?php esc_html_e( 'EPREL registration number', 'facilo-labelfill' ); ?></label>
 					<span class="labelfill-pillw"><?php echo wp_kses( $state['pill'], Arrow::allowed() ); ?></span>
 				</div>
 				<div class="labelfill-row">
 					<input type="text" class="labelfill-in" id="labelfill-reg" name="labelfill_reg" value="<?php echo esc_attr( $d['reg'] ); ?>" autocomplete="off" placeholder="https://eprel.ec.europa.eu/qr/…">
-					<button type="button" class="labelfill-go"><?php esc_html_e( 'Fill from EPREL', 'labelfill' ); ?></button>
+					<button type="button" class="labelfill-go"><?php esc_html_e( 'Fill from EPREL', 'facilo-labelfill' ); ?></button>
 				</div>
-				<p class="labelfill-help"><?php esc_html_e( 'You\'ll find it on the label, next to the QR code, or in the QR code\'s link (eprel.ec.europa.eu/qr/…).', 'labelfill' ); ?></p>
+				<p class="labelfill-help"><?php esc_html_e( 'You\'ll find it on the label, next to the QR code, or in the QR code\'s link (eprel.ec.europa.eu/qr/…).', 'facilo-labelfill' ); ?></p>
 				<div class="labelfill-state">
 					<?php echo wp_kses( $state['left'], Arrow::allowed() ); ?>
 				</div>
 				<label class="labelfill-manual-toggle">
 					<input type="checkbox" name="labelfill_manual" value="1" role="switch" <?php checked( $manual ); ?>>
 					<span class="labelfill-sw" aria-hidden="true"></span>
-					<?php esc_html_e( 'Fill in by hand (products that aren\'t in EPREL)', 'labelfill' ); ?>
+					<?php esc_html_e( 'Fill in by hand (products that aren\'t in EPREL)', 'facilo-labelfill' ); ?>
 				</label>
 				<div class="labelfill-manual" data-lf-scales="<?php echo esc_attr( wp_json_encode( $scales ) ); ?>"<?php echo $manual ? '' : ' hidden'; ?>>
 					<p>
-						<label for="labelfill-m-scale"><?php esc_html_e( 'Scale', 'labelfill' ); ?></label>
+						<label for="labelfill-m-scale"><?php esc_html_e( 'Scale', 'facilo-labelfill' ); ?></label>
 						<select id="labelfill-m-scale" name="labelfill_m_scale">
 							<?php foreach ( Arrow::scales() as $key => $name ) : ?>
 								<option value="<?php echo esc_attr( $key ); ?>" <?php selected( $m['scale'], $key ); ?>><?php echo esc_html( $name ); ?></option>
@@ -278,17 +278,17 @@ class ProductFields {
 						</select>
 					</p>
 					<p>
-						<label for="labelfill-m-class"><?php esc_html_e( 'Class', 'labelfill' ); ?></label>
+						<label for="labelfill-m-class"><?php esc_html_e( 'Class', 'facilo-labelfill' ); ?></label>
 						<select id="labelfill-m-class" name="labelfill_m_class" data-lf-class="<?php echo esc_attr( $m['class'] ); ?>">
-							<option value=""><?php esc_html_e( 'Choose…', 'labelfill' ); ?></option>
+							<option value=""><?php esc_html_e( 'Choose…', 'facilo-labelfill' ); ?></option>
 							<?php foreach ( Arrow::classes( $m['scale'] ) as $class ) : ?>
 								<option value="<?php echo esc_attr( $class ); ?>" <?php selected( $m['class'], $class ); ?>><?php echo esc_html( $class ); ?></option>
 							<?php endforeach; ?>
 						</select>
 					</p>
 					<?php
-					self::file_field( 'label', __( 'Label image (optional)', 'labelfill' ), $m['label'] );
-					self::file_field( 'sheet', __( 'Product information sheet, PDF (optional)', 'labelfill' ), $m['sheet'] );
+					self::file_field( 'label', __( 'Label image (optional)', 'facilo-labelfill' ), $m['label'] );
+					self::file_field( 'sheet', __( 'Product information sheet, PDF (optional)', 'facilo-labelfill' ), $m['sheet'] );
 					?>
 				</div>
 			</div>
@@ -318,9 +318,9 @@ class ProductFields {
 		<p class="labelfill-file">
 			<span class="labelfill-file__t"><?php echo esc_html( $title ); ?></span>
 			<input type="hidden" name="labelfill_m_<?php echo esc_attr( $kind ); ?>" value="<?php echo esc_attr( $value ? $value : '' ); ?>">
-			<button type="button" class="button labelfill-pick" data-lf-kind="<?php echo esc_attr( $kind ); ?>"><?php esc_html_e( 'Choose a file', 'labelfill' ); ?></button>
+			<button type="button" class="button labelfill-pick" data-lf-kind="<?php echo esc_attr( $kind ); ?>"><?php esc_html_e( 'Choose a file', 'facilo-labelfill' ); ?></button>
 			<span class="labelfill-file__name"><?php echo esc_html( $name ); ?></span>
-			<button type="button" class="button-link labelfill-unpick"<?php echo $value ? '' : ' hidden'; ?>><?php esc_html_e( 'Remove', 'labelfill' ); ?></button>
+			<button type="button" class="button-link labelfill-unpick"<?php echo $value ? '' : ' hidden'; ?>><?php esc_html_e( 'Remove', 'facilo-labelfill' ); ?></button>
 		</p>
 		<?php
 	}
@@ -379,7 +379,7 @@ class ProductFields {
 			return;
 		}
 		delete_transient( $key );
-		echo '<div class="notice notice-error"><p>' . esc_html__( 'LabelFill: this is not a valid EPREL number. Copy the number from the label or the link in the QR code.', 'labelfill' ) . ' <code>' . esc_html( $input ) . '</code></p></div>';
+		echo '<div class="notice notice-error"><p>' . esc_html__( 'LabelFill: this is not a valid EPREL number. Copy the number from the label or the link in the QR code.', 'facilo-labelfill' ) . ' <code>' . esc_html( $input ) . '</code></p></div>';
 	}
 
 	/**
@@ -395,8 +395,8 @@ class ProductFields {
 		$pill  = self::pill( $d );
 		?>
 		<div class="form-row form-row-full labelfill-var">
-			<label for="labelfill-var-<?php echo esc_attr( $loop ); ?>"><?php esc_html_e( 'EPREL registration number', 'labelfill' ); ?></label>
-			<input type="text" id="labelfill-var-<?php echo esc_attr( $loop ); ?>" name="labelfill_var_reg[<?php echo esc_attr( $loop ); ?>]" value="<?php echo esc_attr( $d['reg'] ); ?>" placeholder="<?php esc_attr_e( 'Empty: uses the main product\'s number', 'labelfill' ); ?>" autocomplete="off">
+			<label for="labelfill-var-<?php echo esc_attr( $loop ); ?>"><?php esc_html_e( 'EPREL registration number', 'facilo-labelfill' ); ?></label>
+			<input type="text" id="labelfill-var-<?php echo esc_attr( $loop ); ?>" name="labelfill_var_reg[<?php echo esc_attr( $loop ); ?>]" value="<?php echo esc_attr( $d['reg'] ); ?>" placeholder="<?php esc_attr_e( 'Empty: uses the main product\'s number', 'facilo-labelfill' ); ?>" autocomplete="off">
 			<?php if ( '' !== $d['reg'] ) : ?>
 				<span class="labelfill-var__state">
 					<?php echo ! empty( $shown['class'] ) ? wp_kses( Arrow::svg( $shown['class'], $shown['scale'] ), Arrow::allowed() ) : ''; ?>
@@ -416,7 +416,7 @@ class ProductFields {
 	 */
 	public static function save_variation( $id, $loop ) {
 		check_ajax_referer( 'save-variations', 'security' );
-		if ( ! isset( $_POST['labelfill_var_reg'][ $loop ] ) ) {
+		if ( ! current_user_can( 'edit_post', $id ) || ! isset( $_POST['labelfill_var_reg'][ $loop ] ) ) {
 			return;
 		}
 		$input  = sanitize_text_field( wp_unslash( $_POST['labelfill_var_reg'][ $loop ] ) );
@@ -437,7 +437,7 @@ class ProductFields {
 		check_ajax_referer( 'labelfill', 'nonce' );
 		$id = isset( $_POST['id'] ) ? absint( $_POST['id'] ) : 0;
 		if ( ! $id || ! current_user_can( 'edit_products' ) || ! current_user_can( 'edit_post', $id ) || ! in_array( get_post_type( $id ), array( 'product', 'product_variation' ), true ) ) {
-			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'labelfill' ) ), 403 );
+			wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'facilo-labelfill' ) ), 403 );
 		}
 		return $id;
 	}
@@ -452,7 +452,7 @@ class ProductFields {
 		if ( isset( $_POST['number'] ) ) {
 			$number = Api::parse_number( sanitize_text_field( wp_unslash( $_POST['number'] ) ) );
 			if ( '' === $number ) {
-				wp_send_json_error( array( 'message' => __( 'This is not a valid EPREL number. Copy the number from the label or the link in the QR code.', 'labelfill' ) ) );
+				wp_send_json_error( array( 'message' => __( 'This is not a valid EPREL number. Copy the number from the label or the link in the QR code.', 'facilo-labelfill' ) ) );
 			}
 			Store::set_number( $id, $number );
 		}

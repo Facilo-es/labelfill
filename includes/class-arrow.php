@@ -37,8 +37,8 @@ class Arrow {
 	public static function scales() {
 		return array(
 			'A_G'    => 'A–G',
-			'A_E'    => __( 'A–E (tyres)', 'labelfill' ),
-			'APPP_D' => __( 'A+++–D (older label)', 'labelfill' ),
+			'A_E'    => __( 'A–E (tyres)', 'facilo-labelfill' ),
+			'APPP_D' => __( 'A+++–D (older label)', 'facilo-labelfill' ),
 		);
 	}
 
@@ -148,7 +148,7 @@ class Arrow {
 	public static function label( $grade, $scale ) {
 		$list = self::classes( $scale );
 		/* translators: 1: energy class, 2: best class of the scale, 3: worst class of the scale */
-		return sprintf( __( 'Energy efficiency class %1$s, on a scale from %2$s to %3$s. View energy label', 'labelfill' ), $grade, $list ? $list[0] : '', $list ? end( $list ) : '' );
+		return sprintf( __( 'Energy efficiency class %1$s, on a scale from %2$s to %3$s. View energy label', 'facilo-labelfill' ), $grade, $list ? $list[0] : '', $list ? end( $list ) : '' );
 	}
 
 	/**

@@ -59,7 +59,7 @@ class Api {
 	public static function get( $path ) {
 		$args = array(
 			'timeout'    => 10,
-			'user-agent' => 'LabelFill/' . LABELFILL_VERSION . ' (+https://wordpress.org/plugins/labelfill/)',
+			'user-agent' => 'LabelFill/' . LABELFILL_VERSION . ' (+https://wordpress.org/plugins/facilo-labelfill/)',
 			'headers'    => array( 'Accept' => 'application/json' ),
 		);
 		for ( $try = 0; $try < 2; $try++ ) {
