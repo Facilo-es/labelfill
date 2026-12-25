@@ -13,7 +13,7 @@ Fill in EU energy labels from EPREL by registration number: class arrow next to 
 
 == Description ==
 
-More info: https://facilo.es/proyectos/labelfill/
+More info: https://facilo.es/proyectos/labelfill/en/
 
 Selling lamps, TVs, appliances, tyres or phones in the EU? The law asks you to show the energy class arrow next to every price, with the official label and product sheet one click away. LabelFill does it for you: paste the EPREL registration number from the label, and it fills in the class, the label and the sheet in your shop's language, straight from the EU registry. Shoppers see the right label, and you stop copying data by hand.
 
@@ -49,6 +49,8 @@ For shops with many labelled products:
 * Energy class fields for Google Merchant Center feeds.
 
 USD 39 a year for one shop, USD 99 a year for five.
+
+[See LabelFill Pro and buy it](https://facilo.es/proyectos/labelfill/en/#pricing)
 
 = Third-party service: EPREL =
 
